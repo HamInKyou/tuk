@@ -44,7 +44,7 @@ cmux 사용자에겐 socket 통신이 가장 안정적입니다 — UTF-8(한국
 
 ## 설치
 
-1. [Releases](https://github.com/in9yu/tuk/releases) 에서 최신 `TUK.dmg` 다운로드
+1. [Releases](https://github.com/HamInKyou/tuk/releases) 에서 최신 `TUK.dmg` 다운로드
 2. DMG 열고 `TUK.app` 을 `Applications` 폴더로 드래그
 3. **첫 실행 시 (중요)** — TUK이 공식 사인되지 않아 Gatekeeper가 차단합니다:
    - `Applications` 폴더의 `TUK.app` 을 **우클릭 → 열기**
@@ -68,7 +68,7 @@ cmux 사용자에겐 socket 통신이 가장 안정적입니다 — UTF-8(한국
 ## 개발
 
 ```bash
-git clone https://github.com/in9yu/tuk
+git clone https://github.com/HamInKyou/tuk
 cd tuk
 ./scripts/build-app.sh        # 개발 빌드  → build/TUK.app
 ./scripts/build-release.sh    # 릴리스 DMG → build/TUK.dmg
@@ -90,7 +90,7 @@ Supported terminals: [cmux](https://cmux.com) (native unix-socket JSON), iTerm2,
 
 ### Install
 
-1. Download the latest `TUK.dmg` from [Releases](https://github.com/in9yu/tuk/releases)
+1. Download the latest `TUK.dmg` from [Releases](https://github.com/HamInKyou/tuk/releases)
 2. Drag `TUK.app` to `Applications`
 3. **First launch**: right-click `TUK.app` → **Open** (the build is ad-hoc signed; Gatekeeper will flag it once)
 4. Grant Microphone, Notification, and Automation permissions when prompted
