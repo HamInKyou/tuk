@@ -19,7 +19,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func setupStatusItem() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         if let button = item.button {
-            button.title = "툭"
+            button.image = NSImage(systemSymbolName: "hand.tap", accessibilityDescription: "TUK")
+            button.imagePosition = .imageLeft
             button.toolTip = "TUK — tap your Mac to nudge your AI agent"
         }
 
@@ -29,6 +30,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(status)
         menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: "Preferences…", action: #selector(openPreferences), keyEquivalent: ","))
+        menu.addItem(NSMenuItem(title: "About TUK", action: #selector(openAbout), keyEquivalent: ""))
         menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: "Quit TUK", action: #selector(quit), keyEquivalent: "q"))
         item.menu = menu
@@ -91,12 +93,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let button = statusItem?.button else { return }
         button.title = "툭!"
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak button] in
-            button?.title = "툭"
+            button?.title = ""
         }
     }
 
     private func updateStatus(_ text: String) {
         statusMenuItem?.title = text
+    }
+
+    @objc private func openAbout() {
+        NSApp.activate(ignoringOtherApps: true)
+        let credits = NSAttributedString(
+            string: "Tap your Mac to nudge your AI agent.\n\nA physical interface for AI coding agents.",
+            attributes: [.font: NSFont.systemFont(ofSize: 11)]
+        )
+        let options: [NSApplication.AboutPanelOptionKey: Any] = [
+            .applicationName: "TUK",
+            .applicationVersion: "0.1.0",
+            .credits: credits
+        ]
+        NSApp.orderFrontStandardAboutPanel(options: options)
     }
 
     @objc private func openPreferences() {
@@ -110,7 +126,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         win.title = "TUK Preferences"
         win.styleMask = [.titled, .closable]
         win.isReleasedWhenClosed = false
-        win.setContentSize(NSSize(width: 500, height: 540))
+        win.setContentSize(NSSize(width: 500, height: 600))
         win.center()
         win.makeKeyAndOrderFront(nil)
         prefsWindow = win

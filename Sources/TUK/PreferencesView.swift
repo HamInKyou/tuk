@@ -6,6 +6,7 @@ struct PreferencesView: View {
     @AppStorage("notificationsEnabled") private var notificationsEnabled = true
     @AppStorage("soundEnabled") private var soundEnabled = true
     @AppStorage("nudgePrompt") private var prompt = ""
+    @State private var launchAtLogin = LaunchAtLogin.isEnabled
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -46,6 +47,14 @@ struct PreferencesView: View {
                 .padding(8)
             }
 
+            GroupBox("Startup") {
+                Toggle("Launch TUK at login", isOn: $launchAtLogin)
+                    .onChange(of: launchAtLogin) { newValue in
+                        LaunchAtLogin.set(newValue)
+                    }
+                    .padding(8)
+            }
+
             GroupBox("Nudge message") {
                 TextEditor(text: $prompt)
                     .font(.system(.body, design: .monospaced))
@@ -56,6 +65,6 @@ struct PreferencesView: View {
             Spacer()
         }
         .padding()
-        .frame(width: 500, height: 540)
+        .frame(width: 500, height: 600)
     }
 }
