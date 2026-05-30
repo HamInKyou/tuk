@@ -2,7 +2,7 @@ import AppKit
 import Foundation
 
 final class TerminalInjector {
-    private var prompt: String {
+    private var defaultPrompt: String {
         let stored = UserDefaults.standard.string(forKey: "nudgePrompt") ?? ""
         return stored.isEmpty
             ? "What's your current status? If blocked, explain the blocker. If working, summarize current progress in one sentence."
@@ -15,7 +15,9 @@ final class TerminalInjector {
         case failed(reason: String)
     }
 
-    func inject() -> Outcome {
+    func inject(promptOverride: String? = nil) -> Outcome {
+        let prompt = promptOverride ?? defaultPrompt
+
         guard let app = NSWorkspace.shared.frontmostApplication else {
             return .failed(reason: "No frontmost app")
         }
@@ -23,14 +25,14 @@ final class TerminalInjector {
         let name = app.localizedName ?? "?"
 
         if name.lowercased() == "cmux" || bundleID.lowercased().contains("cmux") {
-            return injectViaCmux()
+            return injectViaCmux(prompt: prompt)
         }
 
         switch bundleID {
         case "com.apple.Terminal":
-            return injectViaTerminalApp()
+            return injectViaTerminalApp(prompt: prompt)
         case "com.googlecode.iterm2":
-            return injectViaITerm2()
+            return injectViaITerm2(prompt: prompt)
         default:
             return .unsupported(bundleID: bundleID, appName: name)
         }
@@ -38,7 +40,7 @@ final class TerminalInjector {
 
     // MARK: - cmux
 
-    private func injectViaCmux() -> Outcome {
+    private func injectViaCmux(prompt: String) -> Outcome {
         let client = CmuxSocketClient()
         let password = UserDefaults.standard.string(forKey: "cmuxSocketPassword") ?? ""
 
@@ -87,7 +89,7 @@ final class TerminalInjector {
 
     // MARK: - Terminal.app
 
-    private func injectViaTerminalApp() -> Outcome {
+    private func injectViaTerminalApp(prompt: String) -> Outcome {
         let script = """
         tell application "Terminal"
           activate
@@ -102,7 +104,7 @@ final class TerminalInjector {
 
     // MARK: - iTerm2
 
-    private func injectViaITerm2() -> Outcome {
+    private func injectViaITerm2(prompt: String) -> Outcome {
         let script = """
         tell application "iTerm2"
           tell current session of current window

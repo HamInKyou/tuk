@@ -9,6 +9,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var prefsWindow: NSWindow?
     private let detector = TapDetector()
     private let injector = TerminalInjector()
+    private let angryMode = AngryMode()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         setupStatusItem()
@@ -70,14 +71,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSLog("👀 TAP detected")
         let stamp = Self.timeFormatter.string(from: Date())
         flashButton()
+
+        let promptOverride: String?
+        let level: Int
+
+        switch angryMode.register() {
+        case .disabled:
+            promptOverride = nil
+            level = 0
+        case .skip(let count):
+            updateStatus("[\(stamp)] Angry build-up ×\(count)")
+            NSLog("⏸ Tap silenced — Angry Mode build-up ×\(count)")
+            return
+        case .send(let prompt, let lvl):
+            promptOverride = prompt
+            level = lvl
+        }
+
         playSound()
 
-        let outcome = injector.inject()
+        let levelSuffix = level > 0 ? "  (angry ×\(level))" : ""
+        let notifTitle = level >= 5
+            ? "😡 Agent nudged…"
+            : level >= 3 ? "😠 Agent nudged…" : "👀 Agent nudged…"
+
+        let outcome = injector.inject(promptOverride: promptOverride)
         switch outcome {
         case .injected(let target):
-            updateStatus("[\(stamp)] Nudged \(target)")
-            notify(title: "👀 Agent nudged…", body: target)
-            NSLog("✅ Injected into \(target)")
+            updateStatus("[\(stamp)] Nudged \(target)\(levelSuffix)")
+            notify(title: notifTitle, body: target)
+            NSLog("✅ Injected into \(target)\(levelSuffix)")
         case .unsupported(_, let name):
             updateStatus("[\(stamp)] Unsupported: \(name)")
             notify(title: "TUK", body: "Unsupported app: \(name)")
@@ -126,7 +149,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         win.title = "TUK Preferences"
         win.styleMask = [.titled, .closable]
         win.isReleasedWhenClosed = false
-        win.setContentSize(NSSize(width: 500, height: 600))
+        win.setContentSize(NSSize(width: 500, height: 720))
         win.center()
         win.makeKeyAndOrderFront(nil)
         prefsWindow = win

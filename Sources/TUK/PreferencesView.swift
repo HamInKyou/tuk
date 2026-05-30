@@ -6,6 +6,8 @@ struct PreferencesView: View {
     @AppStorage("notificationsEnabled") private var notificationsEnabled = true
     @AppStorage("soundEnabled") private var soundEnabled = true
     @AppStorage("nudgePrompt") private var prompt = ""
+    @AppStorage("angryModeEnabled") private var angryModeEnabled = false
+    @AppStorage("angryResetIntervalSec") private var angryResetSec: Double = 30.0
     @State private var launchAtLogin = LaunchAtLogin.isEnabled
 
     var body: some View {
@@ -47,6 +49,24 @@ struct PreferencesView: View {
                 .padding(8)
             }
 
+            GroupBox("Angry Mode") {
+                VStack(alignment: .leading, spacing: 6) {
+                    Toggle("Escalate message on repeated taps", isOn: $angryModeEnabled)
+                    HStack {
+                        Text("Reset after").frame(width: 90, alignment: .leading)
+                        Slider(value: $angryResetSec, in: 5...120, step: 5)
+                        Text("\(Int(angryResetSec)) s")
+                            .font(.system(.body, design: .monospaced))
+                            .frame(width: 60, alignment: .trailing)
+                    }
+                    .disabled(!angryModeEnabled)
+                    Text("Silent for taps 1–2, escalate at the 3rd tap, peak at the 5th.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                .padding(8)
+            }
+
             GroupBox("Startup") {
                 Toggle("Launch TUK at login", isOn: $launchAtLogin)
                     .onChange(of: launchAtLogin) { newValue in
@@ -65,6 +85,6 @@ struct PreferencesView: View {
             Spacer()
         }
         .padding()
-        .frame(width: 500, height: 600)
+        .frame(width: 500, height: 720)
     }
 }

@@ -5,7 +5,9 @@ UserDefaults.standard.register(defaults: [
     "cooldownSec": 0.5,
     "notificationsEnabled": true,
     "soundEnabled": true,
-    "nudgePrompt": "What's your current status? If blocked, explain the blocker. If working, summarize current progress in one sentence."
+    "nudgePrompt": "What's your current status? If blocked, explain the blocker. If working, summarize current progress in one sentence.",
+    "angryModeEnabled": false,
+    "angryResetIntervalSec": 30.0
 ])
 
 let app = NSApplication.shared
