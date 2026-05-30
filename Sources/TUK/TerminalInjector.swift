@@ -15,8 +15,8 @@ final class TerminalInjector {
         case failed(reason: String)
     }
 
-    func inject(promptOverride: String? = nil) -> Outcome {
-        let prompt = promptOverride ?? defaultPrompt
+    func inject() -> Outcome {
+        let prompt = defaultPrompt
 
         guard let app = NSWorkspace.shared.frontmostApplication else {
             return .failed(reason: "No frontmost app")
