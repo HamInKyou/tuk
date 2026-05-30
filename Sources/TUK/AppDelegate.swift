@@ -110,9 +110,40 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let options: [NSApplication.AboutPanelOptionKey: Any] = [
             .applicationName: "TUK",
             .applicationVersion: "0.1.0",
-            .credits: credits
+            .credits: credits,
+            .applicationIcon: Self.makeAppIcon()
         ]
         NSApp.orderFrontStandardAboutPanel(options: options)
+    }
+
+    private static func makeAppIcon() -> NSImage {
+        let size: CGFloat = 256
+        let icon = NSImage(size: NSSize(width: size, height: size))
+        icon.lockFocus()
+
+        let rect = NSRect(x: 0, y: 0, width: size, height: size)
+        NSBezierPath(roundedRect: rect, xRadius: 56, yRadius: 56).addClip()
+        NSColor.systemIndigo.setFill()
+        rect.fill()
+
+        let baseConfig = NSImage.SymbolConfiguration(pointSize: 140, weight: .semibold)
+        let colorConfig = NSImage.SymbolConfiguration(hierarchicalColor: .white)
+        let config = baseConfig.applying(colorConfig)
+
+        if let symbol = NSImage(systemSymbolName: "hand.tap.fill", accessibilityDescription: nil)?
+            .withSymbolConfiguration(config) {
+            let s = symbol.size
+            let symbolRect = NSRect(
+                x: (size - s.width) / 2,
+                y: (size - s.height) / 2,
+                width: s.width,
+                height: s.height
+            )
+            symbol.draw(in: symbolRect)
+        }
+
+        icon.unlockFocus()
+        return icon
     }
 
     @objc private func openPreferences() {
