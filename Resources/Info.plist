@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>com.in9yu.tuk</string>
+    <key>CFBundleName</key>
+    <string>TUK</string>
+    <key>CFBundleDisplayName</key>
+    <string>TUK</string>
+    <key>CFBundleExecutable</key>
+    <string>TUK</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.1.0</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>LSMinimumSystemVersion</key>
+    <string>13.0</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>TUK uses the microphone to detect when you tap your MacBook, so it can nudge your AI agent for a status update.</string>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>TUK sends a short status-check message to your terminal (Terminal, iTerm2, cmux) when you tap your Mac.</string>
+</dict>
+</plist>

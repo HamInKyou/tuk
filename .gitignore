@@ -1,0 +1,12 @@
+.DS_Store
+.build/
+build/
+Package.resolved
+*.xcodeproj/
+*.xcworkspace/
+.swiftpm/
+xcuserdata/
+
+# IDE / agent state
+.idea/
+.omc/
